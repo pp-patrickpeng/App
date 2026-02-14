@@ -113,7 +113,11 @@ function ConfirmationStep({policyID, stepNames, startStepIndex, backTo}: Confirm
     };
 
     const handleBackButtonPress = () => {
-        setIssueNewCardStepAndData({step: CONST.EXPENSIFY_CARD.STEP.CARD_NAME, policyID});
+        const isVirtualCard = data?.cardType === CONST.EXPENSIFY_CARD.CARD_TYPE.VIRTUAL;
+        const isSingleUseEnabled = isBetaEnabled(CONST.BETAS.SINGLE_USE_AND_EXPIRE_BY_CARDS);
+        const previousStep = isSingleUseEnabled && isVirtualCard ? CONST.EXPENSIFY_CARD.STEP.EXPIRY_OPTIONS : CONST.EXPENSIFY_CARD.STEP.CARD_NAME;
+        
+        setIssueNewCardStepAndData({step: previousStep, policyID});
     };
 
     const translationForLimitType = getTranslationKeyForLimitType(data?.limitType);
